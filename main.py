@@ -32,9 +32,13 @@ MAX_WORDS = 120
 
 def build_entry():
     """Join formula and example; assert the gate and word cap hold."""
-    text = FORMULA + " " + EXAMPLE
+    text = " ".join((FORMULA + " " + EXAMPLE).split())
     assert len(text) <= MAX_CHARS, len(text)
     assert len(text.split()) < MAX_WORDS, len(text.split())
+    # Every photographic decision must stay locked as a named slot.
+    for slot in ("[PRODUCT", "[BACKGROUND", "[ANGLE", "[LENS",
+                 "[LIGHT", "[PROP", "[STYLE"):
+        assert slot in FORMULA, slot
     return text
 
 
